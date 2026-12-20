@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories | HelpHands</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
+            <a href="find-help.html">Find Help</a>
+            <a href="volunteer.html">Volunteer</a>
+            <a href="stories.html">Stories</a>
+            <a href="../index.html#contact">Contact Us</a>
+            <a href="donate.html" class="nav-donate">Donate</a>
+
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="register.html" id="signupLink">Sign Up</a>
+
+            <span id="welcomeUser" style="display:none;"></span>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+    </div>
+</header>
+
+
+<!-- STORIES HERO -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <p class="eyebrow">REAL STORIES, REAL IMPACT</p>
+
+            <h1>Every Helping Hand Has a <span>Story.</span></h1>
+
+            <p>
+                Kindness brings people together. Discover inspiring examples
+                of community support, generosity and teamwork.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="volunteer.html" class="btn btn-gold">
+                    Create Your Story
+                </a>
+
+                <a href="../index.html" class="btn btn-outline">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85"
+                 alt="Community volunteers helping people">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SUCCESS STORIES -->
+<section class="stories section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">INSPIRING EXPERIENCES</p>
+            <h2>Stories of Hope and Kindness</h2>
+            <p>Every small action can create a positive change.</p>
+        </div>
+
+        <div class="story-grid">
+
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=85"
+                     alt="Children learning">
+
+                <div class="story-content">
+                    <h3>A Brighter Future Through Education</h3>
+                    <p>
+                        Volunteers shared their knowledge and educational
+                        resources to encourage children to learn.
+                    </p>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=700&q=85"
+                     alt="Community food donation">
+
+                <div class="story-content">
+                    <h3>Sharing Food, Sharing Hope</h3>
+                    <p>
+                        A community food-sharing initiative showed how
+                        generosity can bring people together.
+                    </p>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=700&q=85"
+                     alt="Volunteers working together">
+
+                <div class="story-content">
+                    <h3>Stronger Together</h3>
+                    <p>
+                        People joined hands to encourage teamwork and
+                        create a caring neighbourhood.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- JOIN COMMUNITY CTA -->
+<section class="volunteer-cta section-padding">
+    <div class="container cta-content">
+
+        <div>
+            <p class="eyebrow">YOUR STORY STARTS HERE</p>
+            <h2>Be Someone's Reason to Smile.</h2>
+            <p>Join our community and make kindness count.</p>
+        </div>
+
+        <a href="volunteer.html" class="btn btn-gold">
+            Become a Volunteer →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+                <p>Together, We Can Make a Difference.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="find-help.html">Find Help</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="donate.html">Donate</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Sign Up</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 HelpHands. Made with ♥ for humanity.</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+<script type="module">
+    import { auth } from "../firebase.js";
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const loginLink = document.getElementById("loginLink");
+    const signupLink = document.getElementById("signupLink");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            loginLink.style.display = "none";
+            signupLink.style.display = "none";
+            welcomeUser.textContent = "Welcome, " + (user.displayName || "User");
+            welcomeUser.style.display = "inline";
+            logoutBtn.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline";
+            signupLink.style.display = "inline";
+            welcomeUser.style.display = "none";
+            logoutBtn.style.display = "none";
+        }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+            window.location.href = "../index.html";
+        } catch (error) {
+            alert("Logout failed. Please try again.");
+            console.error(error);
+        }
+    });
+</script>
+
+</body>
+</html>

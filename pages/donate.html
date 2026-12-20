@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | HelpHands</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
+            <a href="find-help.html">Find Help</a>
+            <a href="volunteer.html">Volunteer</a>
+            <a href="stories.html">Stories</a>
+            <a href="../index.html#contact">Contact Us</a>
+            <a href="donate.html" class="nav-donate">Donate</a>
+
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="register.html" id="signupLink">Sign Up</a>
+
+            <span id="welcomeUser" style="display:none;"></span>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <p class="eyebrow">GIVE WITH YOUR HEART</p>
+
+            <h1>Your Kindness Can <span>Change Lives.</span></h1>
+
+            <p>
+                Every act of generosity can bring hope, support and
+                happiness to someone in need. Join us in making a difference.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#donationForm" class="btn btn-gold">
+                    Support Our Mission
+                </a>
+
+                <a href="../index.html" class="btn btn-outline">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85"
+                 alt="Community donation support">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DONATION CATEGORIES -->
+<section class="categories section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">WAYS TO MAKE AN IMPACT</p>
+            <h2>Choose Where You Want to Help</h2>
+            <p>Your support can make a meaningful difference.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🍲</div>
+                <h3>Food Support</h3>
+                <p>Help provide meals and essential groceries.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Education Support</h3>
+                <p>Support educational resources and learning opportunities.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🤝</div>
+                <h3>Community Care</h3>
+                <p>Help create stronger and more caring communities.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DONATION INTEREST FORM -->
+<section class="contact-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">MAKE A DIFFERENCE</p>
+            <h2>Express Your Support</h2>
+            <p>Tell us how you would like to contribute.</p>
+        </div>
+
+        <form id="donationForm" class="contact-form">
+
+            <label for="donorName">Full Name</label>
+            <input type="text" id="donorName" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="donorEmail">Email Address</label>
+            <input type="email" id="donorEmail" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="donationType">Area You Want to Support</label>
+            <select id="donationType" name="donationType" required>
+                <option value="">Choose a category</option>
+                <option value="Food Support">Food Support</option>
+                <option value="Education Support">Education Support</option>
+                <option value="Community Care">Community Care</option>
+                <option value="General Support">General Support</option>
+            </select>
+
+            <label for="donationMessage">Your Message</label>
+            <textarea id="donationMessage" name="message"
+                      rows="5" placeholder="Write your message..."></textarea>
+
+            <button type="submit" class="btn btn-green">
+                Submit Support Interest
+            </button>
+
+            <p id="donationStatus" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+                <p>Together, We Can Make a Difference.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="find-help.html">Find Help</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="stories.html">Stories</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Sign Up</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 HelpHands. Made with ♥ for humanity.</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+<script type="module">
+    import { auth } from "../firebase.js";
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const loginLink = document.getElementById("loginLink");
+    const signupLink = document.getElementById("signupLink");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            loginLink.style.display = "none";
+            signupLink.style.display = "none";
+            welcomeUser.textContent = "Welcome, " + (user.displayName || "User");
+            welcomeUser.style.display = "inline";
+            logoutBtn.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline";
+            signupLink.style.display = "inline";
+            welcomeUser.style.display = "none";
+            logoutBtn.style.display = "none";
+        }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+            window.location.href = "../index.html";
+        } catch (error) {
+            alert("Logout failed. Please try again.");
+            console.error(error);
+        }
+    });
+</script>
+
+</body>
+</html>

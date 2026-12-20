@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HelpHands | Together We Can Make a Difference</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            ♥ HelpHands <span>.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="pages/find-help.html">Find Help</a>
+            <a href="pages/volunteer.html">Volunteer</a>
+            <a href="pages/stories.html">Stories</a>
+            <a href="#contact">Contact Us</a>
+            <a href="pages/donate.html" class="nav-donate">Donate</a>
+
+            <a href="pages/login.html" id="loginLink">Login</a>
+
+            <a href="pages/register.html" id="signupLink">Sign Up</a>
+
+            <span id="welcomeUser"
+                style="display:none; color:#D6AD55; font-weight:bold;">
+            </span>
+
+            <button type="button" id="logoutBtn"
+                class="btn btn-gold" style="display:none;">
+                Logout
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <p class="eyebrow">SMALL ACTS, BIG IMPACT</p>
+
+            <h1>
+                Together, We Can
+                <span>Make a Difference.</span>
+            </h1>
+
+            <p>
+                HelpHands connects kind-hearted volunteers with people
+                who need support. Every helping hand creates a better
+                tomorrow.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="pages/volunteer.html" class="btn btn-gold">
+                    Become a Volunteer
+                </a>
+
+                <a href="pages/find-help.html" class="btn btn-outline">
+                    Find Help
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=85"
+                alt="Volunteers helping their community">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     IMPACT STATISTICS
+===================================== -->
+
+<section class="stats section-padding">
+
+    <div class="container stats-grid">
+
+        <div class="stat-box">
+            <h2 data-count="1200">0</h2>
+            <p>Helping Hands</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 data-count="850">0</h2>
+            <p>People Supported</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 data-count="45">0</h2>
+            <p>Communities</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 data-count="30">0</h2>
+            <p>Active Projects</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT SECTION
+===================================== -->
+
+<section class="about section-padding" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85"
+                alt="People working together">
+
+        </div>
+
+        <div class="about-text">
+
+            <p class="eyebrow">WHO WE ARE</p>
+
+            <h2>
+                Kindness Begins With
+                <span>One Helping Hand.</span>
+            </h2>
+
+            <p>
+                HelpHands is a community-focused platform designed to
+                connect volunteers, donors and people who need assistance.
+            </p>
+
+            <p>
+                Our goal is to make helping others easier, faster and
+                more meaningful through technology and teamwork.
+            </p>
+
+            <a href="pages/volunteer.html" class="btn btn-green">
+                Join Our Community
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     HELP CATEGORIES
+===================================== -->
+
+<section class="categories section-padding" id="help-categories">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">HOW YOU CAN HELP</p>
+
+            <h2>Make a Difference in Someone's Life</h2>
+
+            <p>
+                Choose an area where your support can create an impact.
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🍲</div>
+                <h3>Food Support</h3>
+                <p>Help provide meals and essential food supplies.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Education</h3>
+                <p>Support learning opportunities for children.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🏥</div>
+                <h3>Healthcare</h3>
+                <p>Help people access basic healthcare assistance.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">👵</div>
+                <h3>Elderly Care</h3>
+                <p>Offer companionship and support to senior citizens.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🌱</div>
+                <h3>Environment</h3>
+                <p>Participate in activities that protect our planet.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🤝</div>
+                <h3>Community Care</h3>
+                <p>Bring people together to support local communities.</p>
+                <a href="pages/find-help.html">Explore →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     VOLUNTEER SECTION
+===================================== -->
+
+<section class="volunteer-cta section-padding">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <p class="eyebrow">BE THE CHANGE</p>
+
+            <h2>Your Time Can Change a Life.</h2>
+
+            <p>
+                Join our volunteer community and make kindness count.
+            </p>
+
+        </div>
+
+        <a href="pages/volunteer.html" class="btn btn-gold">
+            Become a Volunteer →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SUCCESS STORIES
+===================================== -->
+
+<section class="stories section-padding" id="stories">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">REAL STORIES, REAL IMPACT</p>
+
+            <h2>Stories of Hope and Kindness</h2>
+
+            <p>
+                Every act of kindness has the power to inspire.
+            </p>
+
+        </div>
+
+        <div class="story-grid">
+
+            <div class="story-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=85"
+                    alt="Children learning">
+
+                <div class="story-content">
+
+                    <h3>A Brighter Future Through Education</h3>
+
+                    <p>
+                        Community volunteers helped support children's learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="story-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=700&q=85"
+                    alt="Community food donation">
+
+                <div class="story-content">
+
+                    <h3>Sharing Food, Sharing Hope</h3>
+
+                    <p>
+                        Small contributions can make a meaningful difference.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="story-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=700&q=85"
+                    alt="Volunteers working together">
+
+                <div class="story-content">
+
+                    <h3>Stronger Together</h3>
+
+                    <p>
+                        People came together to make their community stronger.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+
+            <a href="pages/stories.html" class="btn btn-green">
+                Read More Stories →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     DONATION SECTION
+===================================== -->
+
+<section class="donation-cta section-padding">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <p class="eyebrow">GIVE WITH YOUR HEART</p>
+
+            <h2>Your Contribution Can Bring Hope.</h2>
+
+            <p>
+                Every act of generosity helps build a caring community.
+            </p>
+
+        </div>
+
+        <a href="pages/donate.html" class="btn btn-gold">
+            Support Our Mission →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     COMMUNITY MAP
+===================================== -->
+
+<section class="map-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">OUR COMMUNITY</p>
+
+            <h2>Where Helping Hands Connect</h2>
+
+            <p>Explore our illustrative community map.</p>
+
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTACT SECTION
+===================================== -->
+
+<section class="contact-section section-padding" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">GET IN TOUCH</p>
+
+            <h2>We Would Love to Hear From You</h2>
+
+            <p>
+                Have a question or want to work with us? Send us a message.
+            </p>
+
+        </div>
+
+        <form id="contactForm" class="contact-form">
+
+            <label for="contactName">Your Name</label>
+
+            <input
+                type="text"
+                id="contactName"
+                placeholder="Enter your name"
+                required>
+
+            <label for="contactEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="contactEmail"
+                placeholder="Enter your email"
+                required>
+
+            <label for="contactMessage">Your Message</label>
+
+            <textarea
+                id="contactMessage"
+                rows="5"
+                placeholder="Write your message..."
+                required></textarea>
+
+            <button type="submit" class="btn btn-green">
+                Send Message →
+            </button>
+
+            <p id="contactStatus" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+
+                <a href="index.html" class="logo">
+                    ♥ HelpHands <span>.</span>
+                </a>
+
+                <p>Together, We Can Make a Difference.</p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="#about">About</a>
+                <a href="pages/find-help.html">Find Help</a>
+                <a href="pages/volunteer.html">Volunteer</a>
+                <a href="pages/stories.html">Stories</a>
+                <a href="pages/donate.html">Donate</a>
+                <a href="pages/login.html">Login</a>
+                <a href="pages/register.html">Sign Up</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>© 2026 HelpHands. Made with ♥ for humanity.</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+
+<!-- =====================================
+     FIREBASE AUTHENTICATION & LOGOUT
+===================================== -->
+
+<script type="module">
+
+    import { auth } from "./firebase.js";
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
+    const loginLink = document.getElementById("loginLink");
+    const signupLink = document.getElementById("signupLink");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const welcomeUser = document.getElementById("welcomeUser");
+
+
+    // Check current login status
+
+    onAuthStateChanged(auth, function(user) {
+
+        if (user) {
+
+            loginLink.style.display = "none";
+            signupLink.style.display = "none";
+
+            logoutBtn.style.display = "inline-block";
+            welcomeUser.style.display = "inline-block";
+
+            welcomeUser.textContent =
+                "Welcome, " + (user.displayName || user.email);
+
+        } else {
+
+            loginLink.style.display = "inline-block";
+            signupLink.style.display = "inline-block";
+
+            logoutBtn.style.display = "none";
+            welcomeUser.style.display = "none";
+
+        }
+
+    });
+
+
+    // Logout functionality
+
+    logoutBtn.addEventListener("click", async function() {
+
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = "Logging out...";
+
+        try {
+
+            await signOut(auth);
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+
+            alert("Logout failed. Please try again.");
+
+            logoutBtn.disabled = false;
+            logoutBtn.textContent = "Logout";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

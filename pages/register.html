@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | HelpHands</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .auth-section {
+            min-height: 75vh;
+            padding: 65px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F7F5EF;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(16,43,34,0.12);
+        }
+
+        .auth-card h1 {
+            color: #102B22;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .auth-card > p {
+            color: #738078;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-form label {
+            color: #263A30;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .auth-form button {
+            width: 100%;
+            align-self: stretch;
+        }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .auth-links a {
+            color: #A67C34;
+            font-weight: bold;
+        }
+
+        #registerStatus {
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="logo">
+        <span class="logo-icon">♥</span>
+        HelpHands
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="find-help.html">Find Help</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="stories.html">Stories</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <span class="eyebrow">JOIN OUR COMMUNITY</span>
+
+        <h1>Create Account</h1>
+
+        <p>Become a part of HelpHands and make a difference.</p>
+
+        <form id="registerForm" class="auth-form">
+
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName"
+                   placeholder="Enter your full name" required>
+
+            <label for="registerEmail">Email Address</label>
+            <input type="email" id="registerEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="registerPhone">Phone Number</label>
+            <input type="tel" id="registerPhone"
+                   placeholder="Enter your 10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword"
+                   placeholder="Create a password (minimum 8 characters)"
+                   minlength="8" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Enter password again"
+                   minlength="8" required>
+
+            <button type="submit" class="btn btn-gold" id="registerButton">
+                Create Account
+            </button>
+
+            <p id="registerStatus" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="auth-links">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="copyright">
+        © 2026 HelpHands. Together, We Can Make a Difference.
+    </div>
+</footer>
+
+<script type="module">
+
+import { auth, db } from "../firebase.js";
+
+import {
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    doc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const registerForm = document.getElementById("registerForm");
+const status = document.getElementById("registerStatus");
+const registerButton = document.getElementById("registerButton");
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    status.textContent = "";
+    status.style.color = "#C0392B";
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        status.textContent = "Enter a valid 10-digit phone number.";
+        return;
+    }
+
+    if (password.length < 8) {
+        status.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        status.textContent = "Passwords do not match.";
+        return;
+    }
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Creating Account...";
+
+    try {
+
+        // Create account in Firebase Authentication
+        const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = userCredential.user;
+
+        // Save user's name in Firebase Authentication
+        await updateProfile(user, {
+            displayName: name
+        });
+
+        // Save additional details in Firestore
+        await setDoc(doc(db, "users", user.uid), {
+            name: name,
+            email: email,
+            phone: phone,
+            createdAt: serverTimestamp()
+        });
+
+        status.style.color = "#176B4B";
+        status.textContent =
+            "Account created successfully! Welcome to HelpHands, " + name + "!";
+
+        registerForm.reset();
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        if (error.code === "auth/email-already-in-use") {
+            status.textContent = "This email is already registered. Please log in.";
+        } else if (error.code === "auth/invalid-email") {
+            status.textContent = "Please enter a valid email address.";
+        } else if (error.code === "auth/weak-password") {
+            status.textContent = "Please choose a stronger password.";
+        } else if (error.code === "permission-denied" ||
+                   error.code === "firestore/permission-denied") {
+            status.textContent =
+                "Account created, but saving profile details was blocked by Firestore rules.";
+        } else {
+            status.textContent = error.message;
+        }
+
+    } finally {
+
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Account";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

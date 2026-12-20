@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Help | HelpHands</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
+            <a href="find-help.html">Find Help</a>
+            <a href="volunteer.html">Volunteer</a>
+            <a href="stories.html">Stories</a>
+            <a href="../index.html#contact">Contact Us</a>
+            <a href="donate.html" class="nav-donate">Donate</a>
+
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="register.html" id="signupLink">Sign Up</a>
+
+            <span id="welcomeUser" style="display:none;"></span>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <p class="eyebrow">WE ARE HERE TO HELP</p>
+
+            <h1>Find the <span>Support You Need.</span></h1>
+
+            <p>
+                Everyone deserves a helping hand. Tell us what kind of
+                support you need and connect with our community.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#helpForm" class="btn btn-gold">
+                    Request Help
+                </a>
+
+                <a href="../index.html" class="btn btn-outline">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85"
+                 alt="People helping their community">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HELP CATEGORIES -->
+<section class="categories section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">OUR SUPPORT SERVICES</p>
+            <h2>How Can We Help You?</h2>
+            <p>Select the category that best matches your needs.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🍲</div>
+                <h3>Food Support</h3>
+                <p>Request assistance with food and essential groceries.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Education</h3>
+                <p>Seek learning resources and educational support.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🏥</div>
+                <h3>Healthcare</h3>
+                <p>Request help finding basic healthcare assistance.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">👵</div>
+                <h3>Elderly Care</h3>
+                <p>Connect with people who can offer companionship.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🌱</div>
+                <h3>Environment</h3>
+                <p>Find community support for environmental activities.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🤝</div>
+                <h3>Community Care</h3>
+                <p>Get connected with local community support.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HELP REQUEST FORM -->
+<section class="contact-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">REQUEST ASSISTANCE</p>
+            <h2>Tell Us How We Can Help</h2>
+            <p>Complete the form below to express your support needs.</p>
+        </div>
+
+        <form id="helpForm" class="contact-form">
+
+            <label for="helpName">Full Name</label>
+            <input type="text" id="helpName" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="helpEmail">Email Address</label>
+            <input type="email" id="helpEmail" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="helpPhone">Phone Number</label>
+            <input type="tel" id="helpPhone" name="phone"
+                   placeholder="Enter 10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="helpCity">City</label>
+            <input type="text" id="helpCity" name="city"
+                   placeholder="Enter your city" required>
+
+            <label for="helpCategory">Type of Assistance</label>
+            <select id="helpCategory" name="category" required>
+                <option value="">Select assistance category</option>
+                <option value="Food Support">Food Support</option>
+                <option value="Education">Education</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Elderly Care">Elderly Care</option>
+                <option value="Environment">Environment</option>
+                <option value="Community Care">Community Care</option>
+            </select>
+
+            <label for="helpUrgency">Urgency</label>
+            <select id="helpUrgency" name="urgency" required>
+                <option value="">Select urgency</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="helpDescription">Describe Your Needs</label>
+            <textarea id="helpDescription" name="description"
+                      rows="5" placeholder="Explain how we can help you..."
+                      required></textarea>
+
+            <button type="submit" class="btn btn-green">
+                Submit Help Request
+            </button>
+
+            <p id="helpStatus" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <a href="../index.html" class="logo">♥ HelpHands <span>.</span></a>
+                <p>Together, We Can Make a Difference.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="stories.html">Stories</a>
+                <a href="donate.html">Donate</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Sign Up</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 HelpHands. Made with ♥ for humanity.</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+<script type="module">
+    import { auth } from "../firebase.js";
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const loginLink = document.getElementById("loginLink");
+    const signupLink = document.getElementById("signupLink");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            loginLink.style.display = "none";
+            signupLink.style.display = "none";
+            welcomeUser.textContent = "Welcome, " + (user.displayName || "User");
+            welcomeUser.style.display = "inline";
+            logoutBtn.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline";
+            signupLink.style.display = "inline";
+            welcomeUser.style.display = "none";
+            logoutBtn.style.display = "none";
+        }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+            window.location.href = "../index.html";
+        } catch (error) {
+            alert("Logout failed. Please try again.");
+            console.error(error);
+        }
+    });
+</script>
+
+</body>
+</html>
